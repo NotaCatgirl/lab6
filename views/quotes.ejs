@@ -1,0 +1,28 @@
+
+<%-include("partials/head.ejs")%>
+
+<body class="bg-light">
+
+     <%-include("partials/nav.ejs")%>
+
+    <div class="container">
+
+        <h1 class="text-center mb-4">Famous Quotes</h1>
+
+        <ul class="list-group shadow-sm">
+            <% for (let i of rows) { %>
+                <li class="list-group-item">
+                    <p class="fs-5 mb-1 quote-text"><i><%= i.quote %></i></p>
+                    -<a href="#" class="author-link" data-author-id="<%= i.authorId %>">
+                        <%=i.firstName%> <%=i.lastName%>
+                    </a>
+                </li>
+            <% } %>
+        </ul>
+
+    </div>
+    <%- include("partials/author-modal.ejs") %>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

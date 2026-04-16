@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<%-include("partials/head.ejs")%>
+<body class="bg-light">
+
+    <%-include("partials/nav.ejs")%>
+
+    <div class="container" style="max-width:640px">
+        <h1 class="text-center mb-1 fw-semibold">Quote Finder</h1>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-2">Search by Keyword</h6>
+                <form action="/searchByKeyword" method="GET" class="d-flex gap-2">
+                    <input type="text" id="keyword" name="keyword" class="form-control" placeholder="e.g. the" value="<%= keyword || '' %>">
+                    <button class="btn btn-primary">Search</button>
+                </form>
+                <% if (keywordError) { %>
+                    <p class="text-danger mt-2 mb-0"><%= keywordError %></p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-2">Search by Author</h6>
+                <form action="/searchByAuthor" method="GET" class="d-flex gap-2">
+                    <select name="authorId" class="form-select">
+                        <% for (let i of authors) { %>
+                            <option value="<%= i.authorId %>"><%= i.firstName %> <%= i.lastName %></option>
+                        <% } %>
+                    </select>
+                    <button class="btn btn-primary">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-2">Search by Category</h6>
+                <form action="/searchByCategory" method="GET" class="d-flex gap-2">
+                    <select name="category" class="form-select">
+                        <% for (let i of categories) { %>
+                            <option value="<%= i.name %>"><%= i.name %></option>
+                        <% } %>
+                    </select>
+                    <button class="btn btn-primary">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-2">Search by Likes</h6>
+                <form action="/searchByLikes" method="GET" class="d-flex gap-2 align-items-center">
+                    <label class="text-nowrap mb-0" for="minLikes">Min</label>
+                    <input type="number" id="minLikes" name="minLikes" min="0" class="form-control" placeholder="0">
+                    <label class="text-nowrap mb-0" for="maxLikes">Max</label>
+                    <input type="number" id="maxLikes" name="maxLikes" min="0" class="form-control" placeholder="999">
+                    <button class="btn btn-primary text-nowrap">Search</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

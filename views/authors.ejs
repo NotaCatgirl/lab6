@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%-include("partials/head.ejs")%>
+
+<body class="bg-light">
+
+     <%-include("partials/nav.ejs")%>
+
+    <div class="container">
+
+        <h1 class="text-center mb-4">
+            Quotes by <span class="text-primary">
+                <%= author.firstName %> <%= author.lastName %>
+            </span>
+        </h1>
+
+        <ul class="list-group shadow-sm">
+            <% for (let q of quotes) { %>
+                <li class="list-group-item fs-5">
+                    <%= q.quote %>
+                    <span class="text-secondary">
+                        — <a href="#" class="author-link text-decoration-none" data-author-id="<%= selectedAuthorId %>">
+                            <%= author.firstName %> <%= author.lastName %>
+                        </a>
+                    </span>
+                </li>
+            <% } %>
+        </ul>
+
+    </div>
+
+    <%- include("partials/author-modal.ejs") %>
+    <script src="/js/script.js"></script>
+
+</body>
+</html>
